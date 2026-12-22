@@ -12,3 +12,4 @@ Three types of custom GitHub Actions
 - Can combine run steps (shell commands) and uses steps (existing actions).
 - Useful for grouping repetitive tasks, such as AWS authentication, Terraform setup and deployment commands.
 
+The Deployment workflow runs on pushes to master and includes the JavaScript Action.
