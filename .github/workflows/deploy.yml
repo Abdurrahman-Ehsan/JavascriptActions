@@ -24,7 +24,7 @@ jobs:
         with:
           caching: 'false'
       - name: output of above step
-        runs: echo "${{steps.cache-output.outputs.outputofcaching}}"
+        run: echo "${{steps.cache-output.outputs.outputofcaching}}"
       - name: Test code
         id: run-tests
         run: npm run test
