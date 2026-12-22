@@ -1,0 +1,5 @@
+name: JavaScript Action
+description: A reusable GitHub Action built with JavaScript which will push my website to S3.
+runs:
+  using: 'node20'
+  main: 'index.js'

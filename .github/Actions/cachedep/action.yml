@@ -1,0 +1,27 @@
+name: Cache dependencies action
+description: Caches dependencies for Node.js projects to speed up CI/CD workflows.
+inputs:
+  caching:
+    description: Want to add  boolean for caaching dependencies or not
+    required: false
+    default: 'true'
+outputs:
+  outputofcaching:
+    description: want to display the output of datacached
+    value: ${{steps.cached.outputs.cache-output}}
+runs:
+  using: "composite"
+  steps:
+    - name: Cache dependencies
+      if: inputs.caching == 'true'
+      id: cache
+      uses: actions/cache@v5
+      with:
+        path: node_modules
+        key: deps-node-modules-${{ hashFiles('**/package-lock.json') }}
+    - name: Install dependencies
+      id: cached
+      if: steps.cache.outputs.cache-hit != 'true' || inputs.caching == 'false'
+      run: npm ci
+      shell: bash
+      echo "cache-output='${{inputs.caching}}'" >> $GITHUB_OUTPUT
