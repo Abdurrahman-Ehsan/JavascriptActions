@@ -1,5 +1,16 @@
 name: JavaScript Action
 description: A reusable GitHub Action built with JavaScript which will push my website to S3.
+inputs:
+  bucket-name:
+    description: 'The name of the S3 bucket to push the website to'
+    required: true
+  bucket-region:
+    description: 'The region of the S3 bucket to push the website to'
+    required: false
+    default: 'us-east-1'
+  input-folder:
+    description: 'The folder containing the website files to push to S3'
+    required: true
 runs:
   using: 'node20'
   main: 'index.js'
