@@ -73,5 +73,4 @@ jobs:
           bucket-region: us-east-1
           input-folder: ./dist
       - name: Output website URL
-        run: echo "Website URL: ${{ steps.deploy.outputs.website-url }}"
- 
+        run: 'echo "Website URL: ${{ steps.deploy.outputs.website-url }}"'
